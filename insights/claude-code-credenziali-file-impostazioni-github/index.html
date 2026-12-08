@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Password nei file di impostazioni di Claude Code: più di una svista dell'intelligenza artificiale — DMJ Lab</title>
+<meta name="description" content="Apiiro ha trovato password e chiavi di accesso reali in 1.122 file di impostazioni di Claude Code caricati in archivi pubblici su GitHub. Il meccanismo è semplice e cancellare il file non basta: prima si cambiano le credenziali, poi si pulisce, perché in sicurezza informatica l'ordine delle operazioni conta." />
+<link rel="canonical" href="https://www.dmjlab.com/insights/claude-code-credenziali-file-impostazioni-github/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="DMJ Lab" />
+<meta property="og:title" content="Password nei file di impostazioni di Claude Code: più di una svista dell'intelligenza artificiale" />
+<meta property="og:description" content="Apiiro ha trovato password e chiavi di accesso reali in 1.122 file di impostazioni di Claude Code caricati in archivi pubblici su GitHub. Il meccanismo è semplice e cancellare il file non basta: prima si cambiano le credenziali, poi si pulisce, perché in sicurezza informatica l'ordine delle operazioni conta." />
+<meta property="og:url" content="https://www.dmjlab.com/insights/claude-code-credenziali-file-impostazioni-github/" />
+<meta property="og:image" content="https://www.dmjlab.com/site/domenico.jpg" />
+<meta property="og:locale" content="it_IT" />
+<meta property="article:published_time" content="2026-11-12" />
+<meta property="article:author" content="Domenico Maria Jacobone" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f6feb'/%3E%3Ccircle cx='32' cy='32' r='9' fill='white'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "Article",
+    "headline":  "Password nei file di impostazioni di Claude Code: più di una svista dell\u0027intelligenza artificiale",
+    "description":  "Apiiro ha trovato password e chiavi di accesso reali in 1.122 file di impostazioni di Claude Code caricati in archivi pubblici su GitHub. Il meccanismo è semplice e cancellare il file non basta: prima si cambiano le credenziali, poi si pulisce, perché in sicurezza informatica l\u0027ordine delle operazioni conta.",
+    "datePublished":  "2026-11-12",
+    "inLanguage":  "it",
+    "mainEntityOfPage":  "https://www.dmjlab.com/insights/claude-code-credenziali-file-impostazioni-github/",
+    "image":  "https://www.dmjlab.com/site/domenico.jpg",
+    "author":  {
+                   "@type":  "Person",
+                   "name":  "Domenico Maria Jacobone",
+                   "url":  "https://www.dmjlab.com/"
+               },
+    "publisher":  {
+                      "@type":  "Organization",
+                      "name":  "DMJ Lab",
+                      "url":  "https://www.dmjlab.com/"
+                  }
+}
+</script>
+<link href="/site/fonts/fonts.css" rel="stylesheet" />
+<link href="/insights/insights.css" rel="stylesheet" />
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><span class="dot"></span>DMJ Lab</a>
+<nav><a href="/insights/">Insights</a><a href="/#/contact">Contatti</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+<p class="kicker">Sicurezza · novembre 2026</p>
+<h1>Password nei file di impostazioni di Claude Code: più di una svista dell'intelligenza artificiale</h1>
+<p>Oggi parliamo di una notizia che circola con un titolo che parla di «svista» dell'intelligenza artificiale, mentre i fatti raccontano una storia ben più articolata.</p>
+<p>La società di sicurezza informatica Apiiro ha trovato password e chiavi di accesso reali in 1.122 file di impostazioni di Claude Code, l'assistente di programmazione di Anthropic, caricati in archivi pubblici su GitHub.</p>
+<p>I file sono 1.122 su 104.185 copie pubbliche (l'1,1 per cento) e contengono 1.379 credenziali distinte, tra cui 379 password di database, 43 accessi a server e 23 chiavi di Amazon Web Services.</p>
+<p>I numeri sono quelli dichiarati da Apiiro, che non ha verificato se le credenziali funzionino ancora.</p>
+<p>Nella vostra azienda, chi controlla che cosa finisce nei file di configurazione degli assistenti di programmazione?</p>
+<h2>Il meccanismo</h2>
+<p>Il meccanismo è semplice: quando lo sviluppatore risponde «Sì, e non chiedere più» a una richiesta di conferma, Claude Code salva nel file di progetto il testo esatto del comando, password compresa.</p>
+<p>Lo strumento esclude quel file da git, il sistema che tiene la cronologia del codice, soltanto sul computer di chi lo usa.</p>
+<p>La regola non entra tra quelle del progetto, perciò non viaggia con il codice e non copre ciò che è già stato salvato.</p>
+<p>In 539 dei 1.105 archivi ricostruiti da Apiiro, cioè quasi la metà, la modifica che ha toccato il file reca Claude tra i coautori.</p>
+<p>Cancellare il file non basta, perché le versioni precedenti restano nella cronologia e nelle copie: Apiiro conta 211 copie di 74 archivi con gli stessi dati.</p>
+<p>Inoltre 215 file sfuggono a Gitleaks e TruffleHog, due programmi che cercano password e chiavi di accesso nei testi, perché una password scritta dentro un comando somiglia a una parola qualunque.</p>
+<p>Secondo Apiiro, le prime segnalazioni degli utenti risalgono ad agosto 2025 e non hanno ricevuto risposta, e Tgcom24 riferisce che Anthropic ci sta ancora lavorando.</p>
+<h2>I miei consigli</h2>
+<p>I miei consigli sono di cercare il file di impostazioni locali (settings.local.json, nella cartella .claude) nei propri archivi e nella loro cronologia, anche dove risulta cancellato.</p>
+<p>Va poi cambiata ogni password e chiave che vi compare prima di qualsiasi pulizia, come raccomanda Apiiro.</p>
+<p>Conviene infine escludere il file nelle regole del progetto e autorizzare comandi generici invece di comandi con la password scritta dentro, perché in tema di sicurezza informatica l'ordine delle operazioni conta.</p>
+<p>«La sicurezza è un processo, non un prodotto.» (Bruce Schneier, Secrets and Lies, 2000).</p>
+</article>
+<aside class="cta">
+<p><strong>Ti riconosci in questi temi?</strong> Raccontami la tua sfida: <a href="/#/contact">scrivimi</a>, oppure <a href="/insights/">leggi gli altri articoli</a>.</p>
+<p class="sig">Domenico Maria Jacobone — <a href="/">DMJ Lab</a> · <a href="https://www.linkedin.com/in/domenicomjacobone" rel="noopener">LinkedIn</a></p>
+</aside>
+</main>
+<footer><div class="wrap foot"><p>© DMJ Lab — Driving Mindful Innovation · <a href="/">dmjlab.com</a></p></div></footer>
+</body>
+</html>
